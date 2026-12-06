@@ -122,7 +122,9 @@ export default function ThreadContainer({
   if (loading) {
     return (
       <div className="flex flex-col bg-pulse w-full h-10 items-center justify-center">
-        <p className="text-xs text-white animate-pulse">loading threads....</p>
+        <p className="text-xs text-gray-600 animate-pulse">
+          loading threads....
+        </p>
       </div>
     );
   }
@@ -134,57 +136,119 @@ export default function ThreadContainer({
   const showVirtualThread =
     isVirtualThread || (!threadSlug && !defaultThreadHasChats);
 
+  const threadEntries = threads.map((thread, index) => ({ thread, index }));
+  const todayThreads = threadEntries.filter(({ thread }) =>
+    isTodayThread(thread)
+  );
+  const earlierThreads = threadEntries.filter(
+    ({ thread }) => !isTodayThread(thread)
+  );
+  const hasTodayItems =
+    defaultThreadHasChats || todayThreads.length > 0 || showVirtualThread;
+
   return (
     <div
       ref={containerRef}
-      className="flex flex-col"
+      className="flex flex-col gap-y-3 mt-3"
       role="list"
       aria-label="Threads"
     >
-      {defaultThreadHasChats && (
-        <ThreadItem
-          idx={0}
-          activeIdx={activeThreadIdx}
-          isActive={activeThreadIdx === 0}
-          workspace={workspace}
-          thread={{ slug: null, name: "default" }}
-          hasNext={threads.length > 0 || showVirtualThread}
-        />
+      <NewThreadButton
+        workspace={workspace}
+        onNewThread={(thread) => setThreads((prev) => [...prev, thread])}
+      />
+      {hasTodayItems && (
+        <section className="flex flex-col gap-y-2">
+          <p className="px-1 pt-1 text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+            TODAY
+          </p>
+          <div className="flex flex-col gap-y-3">
+            {defaultThreadHasChats && (
+              <ThreadItem
+                key="default-thread"
+                idx={0}
+                activeIdx={activeThreadIdx}
+                isActive={activeThreadIdx === 0}
+                workspace={workspace}
+                thread={{ slug: null, name: "default" }}
+                hasNext={threads.length > 0 || showVirtualThread}
+              />
+            )}
+            {todayThreads.map(({ thread, index }) => (
+              <ThreadItem
+                key={thread.slug}
+                idx={index + (defaultThreadHasChats ? 1 : 0)}
+                ctrlPressed={ctrlPressed}
+                toggleMarkForDeletion={toggleForDeletion}
+                activeIdx={activeThreadIdx}
+                isActive={
+                  activeThreadIdx === index + (defaultThreadHasChats ? 1 : 0)
+                }
+                workspace={workspace}
+                onRemove={removeThread}
+                thread={thread}
+                hasNext={index !== threads.length - 1 || showVirtualThread}
+              />
+            ))}
+            {showVirtualThread && (
+              <ThreadItem
+                key="virtual-new-thread"
+                idx={activeThreadIdx}
+                activeIdx={activeThreadIdx}
+                isActive={true}
+                workspace={workspace}
+                thread={{ slug: null, name: "*New Thread", virtual: true }}
+                hasNext={false}
+              />
+            )}
+          </div>
+        </section>
       )}
-      {threads.map((thread, i) => (
-        <ThreadItem
-          key={thread.slug}
-          idx={i + (defaultThreadHasChats ? 1 : 0)}
-          ctrlPressed={ctrlPressed}
-          toggleMarkForDeletion={toggleForDeletion}
-          activeIdx={activeThreadIdx}
-          isActive={activeThreadIdx === i + (defaultThreadHasChats ? 1 : 0)}
-          workspace={workspace}
-          onRemove={removeThread}
-          thread={thread}
-          hasNext={i !== threads.length - 1 || showVirtualThread}
-        />
-      ))}
-      {showVirtualThread && (
-        <ThreadItem
-          idx={activeThreadIdx}
-          activeIdx={activeThreadIdx}
-          isActive={true}
-          workspace={workspace}
-          thread={{ slug: null, name: "*New Thread", virtual: true }}
-          hasNext={false}
-        />
+      {earlierThreads.length > 0 && (
+        <section className="flex flex-col gap-y-2">
+          <p className="px-1 pt-1 text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+            EARLIER
+          </p>
+          <div className="flex flex-col gap-y-3">
+            {earlierThreads.map(({ thread, index }) => (
+              <ThreadItem
+                key={thread.slug}
+                idx={index + (defaultThreadHasChats ? 1 : 0)}
+                ctrlPressed={ctrlPressed}
+                toggleMarkForDeletion={toggleForDeletion}
+                activeIdx={activeThreadIdx}
+                isActive={
+                  activeThreadIdx === index + (defaultThreadHasChats ? 1 : 0)
+                }
+                workspace={workspace}
+                onRemove={removeThread}
+                thread={thread}
+                hasNext={index !== threads.length - 1 || showVirtualThread}
+              />
+            ))}
+          </div>
+        </section>
       )}
       <DeleteAllThreadButton
         ctrlPressed={ctrlPressed}
         threads={threads}
         onDelete={handleDeleteAll}
       />
-      <NewThreadButton
-        workspace={workspace}
-        onNewThread={(thread) => setThreads((prev) => [...prev, thread])}
-      />
     </div>
+  );
+}
+
+function isTodayThread(thread) {
+  const timestamp = thread?.lastUpdatedAt ?? thread?.createdAt;
+  if (!timestamp) return false;
+
+  const date = new Date(timestamp);
+  if (Number.isNaN(date.getTime())) return false;
+  const today = new Date();
+  return (
+    date.getFullYear() === today.getFullYear() &&
+    date.getMonth() === today.getMonth() &&
+    date.getDate() === today.getDate()
   );
 }
 
@@ -213,35 +277,18 @@ function NewThreadButton({ workspace, onNewThread }) {
   return (
     <button
       onClick={onClick}
-      className="w-full relative flex h-[40px] items-center border-none hover:bg-[var(--theme-sidebar-thread-selected)] light:hover:bg-slate-300 hover:light:bg-theme-sidebar-subitem-hover rounded-lg"
+      className="w-full flex h-[44px] items-center justify-center gap-x-2 rounded-xl bg-[#1E2A5E] text-white font-medium text-sm transition-colors hover:bg-[#2A387A]"
     >
-      <div className="flex w-full gap-x-2 items-center pl-4">
-        <div className="bg-zinc-800 light:bg-slate-50 p-2 rounded-lg h-[24px] w-[24px] flex items-center justify-center">
-          {loading ? (
-            <CircleNotch
-              weight="bold"
-              size={14}
-              className="shrink-0 animate-spin text-white light:text-theme-text-primary"
-            />
-          ) : (
-            <Plus
-              weight="bold"
-              size={14}
-              className="shrink-0 text-white light:text-theme-text-primary"
-            />
-          )}
-        </div>
-
-        {loading ? (
-          <p className="text-left text-white light:text-theme-text-primary text-sm">
-            Starting Thread...
-          </p>
-        ) : (
-          <p className="text-left text-white light:text-theme-text-primary text-sm font-semibold">
-            New Thread
-          </p>
-        )}
-      </div>
+      {loading ? (
+        <CircleNotch
+          weight="bold"
+          size={16}
+          className="animate-spin text-white"
+        />
+      ) : (
+        <Plus size={16} weight="bold" className="text-white" />
+      )}
+      {loading ? "Starting Session..." : "New Session"}
     </button>
   );
 }
@@ -253,17 +300,17 @@ function DeleteAllThreadButton({ ctrlPressed, threads, onDelete }) {
     <button
       type="button"
       onClick={onDelete}
-      className="w-full relative flex h-[40px] items-center border-none hover:bg-red-400/20 rounded-lg group"
+      className="w-full flex h-[40px] items-center gap-x-2 rounded-xl border border-red-100 px-3 text-sm text-red-600 transition-colors hover:bg-red-50 group"
     >
       <div className="flex w-full gap-x-2 items-center pl-4">
         <div className="bg-transparent p-2 rounded-lg h-[24px] w-[24px] flex items-center justify-center">
           <Trash
             weight="bold"
             size={14}
-            className="shrink-0 text-white light:text-red-500/50 group-hover:text-red-400"
+            className="shrink-0 text-red-500/70 group-hover:text-red-700"
           />
         </div>
-        <p className="text-white light:text-theme-text-secondary text-left text-sm group-hover:text-red-400">
+        <p className="text-gray-700 text-left text-sm group-hover:text-red-700">
           Delete Selected
         </p>
       </div>

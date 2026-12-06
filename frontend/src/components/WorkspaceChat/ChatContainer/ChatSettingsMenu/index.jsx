@@ -43,17 +43,15 @@ export default function ChatSettingsMenu({
         type="button"
         onClick={() => setShowMenu(!showMenu)}
         className={`group border-none cursor-pointer flex items-center justify-center w-[35px] h-[35px] rounded-full transition-all ${
-          showMenu
-            ? "bg-zinc-700 light:bg-slate-200"
-            : "hover:bg-zinc-700 light:hover:bg-slate-200"
+          showMenu ? "bg-gray-100" : "hover:bg-gray-100"
         }`}
       >
         <SlidersHorizontal
           size={18}
           className={
             showMenu
-              ? "text-white light:text-slate-800"
-              : "text-zinc-300 light:text-slate-600 group-hover:text-white light:group-hover:text-slate-800"
+              ? "text-gray-900"
+              : "text-gray-600 group-hover:text-gray-900"
           }
         />
       </button>
@@ -61,7 +59,7 @@ export default function ChatSettingsMenu({
       {showMenu && (
         <div
           ref={menuRef}
-          className="absolute right-0 top-[42px] bg-zinc-800 light:bg-slate-50 border border-zinc-700 light:border-slate-300 rounded-lg p-3.5 w-[226px] flex flex-col gap-1.5 shadow-lg"
+          className="absolute right-0 top-[42px] bg-white text-gray-900 border border-gray-200 rounded-xl p-3.5 w-[226px] flex flex-col gap-1.5 shadow-lg"
         >
           <TextSizeRow />
           <MemoriesRow onClose={() => setShowMenu(false)} />

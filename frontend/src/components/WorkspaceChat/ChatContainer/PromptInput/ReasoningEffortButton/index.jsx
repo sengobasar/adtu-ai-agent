@@ -73,17 +73,13 @@ export default function ReasoningEffortButton({
         data-tooltip-content={t("chat.reasoning_effort.title")}
         aria-label={t("chat.reasoning_effort.title")}
         className={`group border-none cursor-pointer flex items-center gap-x-1 h-6 px-1.5 rounded-full ${
-          open
-            ? "bg-zinc-700 light:bg-slate-200"
-            : "hover:bg-zinc-700 light:hover:bg-slate-200"
+          open ? "bg-gray-100" : "hover:bg-gray-100"
         }`}
       >
         <Brain
           size={18}
           className={`pointer-events-none shrink-0 ${
-            open
-              ? "text-white light:text-slate-800"
-              : "text-zinc-300 light:text-slate-600 group-hover:text-white light:group-hover:text-slate-800"
+            open ? "text-gray-900" : "text-gray-600 group-hover:text-gray-900"
           }`}
         />
       </button>
@@ -97,7 +93,7 @@ export default function ReasoningEffortButton({
       )}
       {open && (
         <div
-          className={`absolute left-5 z-50 w-[180px] p-1 flex flex-col bg-zinc-800 light:bg-white border border-zinc-700 light:border-slate-300 rounded-xl shadow-lg ${
+          className={`absolute left-5 z-50 w-[180px] p-1 flex flex-col bg-white text-gray-900 border border-gray-200 rounded-xl shadow-lg ${
             centered ? "top-full mt-2" : "bottom-full mb-2"
           }`}
         >
@@ -117,7 +113,7 @@ export default function ReasoningEffortButton({
             />
           ))}
           {!options.includes("off") && (
-            <p className="px-2 pt-1 pb-0.5 text-[11px] text-zinc-400 light:text-slate-500">
+            <p className="px-2 pt-1 pb-0.5 text-[11px] text-gray-500">
               {t("chat.reasoning_effort.cannot_disable")}
             </p>
           )}
@@ -134,8 +130,8 @@ function EffortOption({ label, selected, onClick }) {
       onClick={onClick}
       className={`border-none w-full text-left px-2 py-1.5 rounded-lg text-xs cursor-pointer ${
         selected
-          ? "bg-zinc-700 light:bg-slate-200 text-white light:text-slate-800"
-          : "text-zinc-300 light:text-slate-600 hover:bg-zinc-700 light:hover:bg-slate-200 hover:text-white light:hover:text-slate-800"
+          ? "bg-gray-100 text-gray-900"
+          : "text-gray-700 hover:bg-gray-100 hover:text-gray-900"
       }`}
     >
       {label}

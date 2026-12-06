@@ -65,11 +65,11 @@ export default function SearchBox({ user, showNewWsModal }) {
           onChange={handleSearch}
           onReset={handleReset}
           onFocus={(e) => e.target.select()}
-          className="border-none w-full h-full rounded-lg bg-theme-sidebar-item-default pl-9 focus:pl-4 pr-1 placeholder:text-white/50 light:placeholder:text-slate-500 placeholder:font-semibold outline-none text-theme-text-primary search-input peer text-sm"
+          className="w-full h-full rounded-lg bg-white border border-gray-200 pl-9 focus:pl-4 pr-1 placeholder:text-gray-400 placeholder:font-semibold outline-none text-gray-800 search-input peer text-sm"
         />
         <MagnifyingGlass
           size={14}
-          className="absolute left-3 top-1/2 transform -translate-y-1/2 text-theme-settings-input-placeholder peer-focus:invisible"
+          className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 peer-focus:invisible"
           weight="bold"
           hidden={!!searchTerm}
         />
@@ -89,7 +89,7 @@ export default function SearchBox({ user, showNewWsModal }) {
 
 function SearchResultWrapper({ children }) {
   return (
-    <div className="absolute right-0 top-[6.2%] w-full flex flex-col gap-y-[24px] h-auto bg-theme-modal-border light:bg-theme-bg-primary light:border-2 light:border-theme-modal-border rounded-lg p-[16px] z-10 max-h-[calc(100%-24px)] overflow-y-scroll no-scroll">
+    <div className="absolute right-0 top-[6.2%] w-full flex flex-col gap-y-[24px] h-auto bg-white text-gray-800 border border-gray-200 rounded-lg p-[16px] z-10 max-h-[calc(100%-24px)] overflow-y-scroll no-scroll">
       {children}
     </div>
   );
@@ -102,7 +102,7 @@ function SearchResults({ searchResults, searchTerm, loading }) {
       <SearchResultWrapper>
         <div className="flex flex-col gap-y-[8px] h-[200px] justify-center items-center">
           <Preloader size={5} />
-          <p className="text-theme-text-secondary text-xs font-semibold text-center">
+          <p className="text-gray-600 text-xs font-semibold text-center">
             Searching for "{searchTerm}"
           </p>
         </div>
@@ -116,10 +116,10 @@ function SearchResults({ searchResults, searchTerm, loading }) {
     return (
       <SearchResultWrapper>
         <div className="flex flex-col gap-y-[8px] h-[200px] justify-center items-center">
-          <p className="text-theme-text-secondary text-xs font-semibold text-center">
+          <p className="text-gray-600 text-xs font-semibold text-center">
             No results found for
             <br />
-            <span className="text-theme-text-primary font-semibold text-sm">
+            <span className="text-gray-800 font-semibold text-sm">
               "{searchTerm}"
             </span>
           </p>
@@ -155,7 +155,7 @@ function SearchResultCategory({ items, name }) {
   if (!items?.length) return null;
   return (
     <div className="flex flex-col gap-y-[8px]">
-      <p className="text-theme-text-secondary text-xs uppercase font-semibold px-[4px]">
+      <p className="text-gray-600 text-xs uppercase font-semibold px-[4px]">
         {name}
       </p>
       <div className="flex flex-col gap-y-[6px]">
@@ -177,14 +177,12 @@ function SearchResultItem({ to, name, hint }) {
     <Link
       to={to}
       onClick={() => window.dispatchEvent(new Event(SEARCH_RESULT_SELECTED))}
-      className="hover:bg-[#FFF]/10 light:hover:bg-[#000]/10 transition-all duration-300 rounded-sm px-[8px] py-[2px]"
+      className="hover:bg-gray-100 transition-all duration-300 rounded-sm px-[8px] py-[2px]"
     >
-      <p className="text-theme-text-primary text-sm truncate w-full">
+      <p className="text-gray-800 text-sm truncate w-full">
         {name}
         {hint && (
-          <span className="text-theme-text-secondary text-xs ml-[4px]">
-            | {hint}
-          </span>
+          <span className="text-gray-600 text-xs ml-[4px]">| {hint}</span>
         )}
       </p>
     </Link>
@@ -201,13 +199,9 @@ function ShortWidthNewWorkspaceButton({ user, showNewWsModal }) {
         data-tooltip-id="new-workspace-tooltip"
         data-tooltip-content={t("new-workspace.title")}
         onClick={showNewWsModal}
-        className="border-none flex items-center justify-center bg-white  rounded-lg p-[8px] hover:bg-white/80 light:hover:bg-slate-300 transition-all duration-300"
+        className="border border-gray-200 flex items-center justify-center bg-white rounded-lg p-[8px] hover:bg-gray-100 transition-all duration-300"
       >
-        <Plus
-          size={16}
-          weight="bold"
-          className="text-black light:text-slate-500"
-        />
+        <Plus size={16} weight="bold" className="text-gray-700" />
       </button>
       <Tooltip
         id="new-workspace-tooltip"

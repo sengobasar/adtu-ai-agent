@@ -53,24 +53,22 @@ export default function MicButton({
       data-tooltip-content={`${t("chat_window.microphone")} (CTRL + M)`}
       aria-label={t("chat_window.microphone")}
       onClick={toggle}
-      className={`group border-none relative flex justify-center items-center cursor-pointer w-8 h-8 rounded-full hover:bg-zinc-700 light:hover:bg-slate-200 ${
-        active ? "bg-zinc-700 light:bg-slate-200" : ""
+      className={`group border-none relative flex justify-center items-center cursor-pointer w-9 h-9 rounded-full hover:bg-gray-100 ${
+        active ? "bg-gray-100" : ""
       }`}
     >
       {processing ? (
         <CircleNotch
           size={18}
           weight="bold"
-          className="pointer-events-none text-white light:text-slate-800 animate-spin shrink-0"
+          className="pointer-events-none text-gray-700 animate-spin shrink-0"
         />
       ) : (
         <Microphone
           weight="regular"
           size={18}
-          className={`pointer-events-none text-zinc-300 light:text-slate-600 group-hover:text-white light:group-hover:text-slate-600 shrink-0 ${
-            listening
-              ? "animate-pulse-glow !text-white light:!text-slate-800"
-              : ""
+          className={`pointer-events-none text-gray-600 group-hover:text-gray-900 shrink-0 ${
+            listening ? "animate-pulse-glow !text-gray-900" : ""
           }`}
         />
       )}

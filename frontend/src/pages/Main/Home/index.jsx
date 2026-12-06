@@ -333,17 +333,17 @@ function HomeContent({ workspace, setWorkspace, threadSlug, setThreadSlug }) {
   return (
     <ChatSidebarProvider>
       <div
-        style={{ height: isMobile ? "100%" : "calc(100% - 32px)" }}
-        className="relative flex md:ml-[2px] md:mr-[16px] md:my-[16px] w-full h-full z-[2]"
+        style={{ height: "100%" }}
+        className="relative flex w-full h-full z-[2]"
       >
         <ChatSettingsMenu />
-        <div className="flex-1 min-w-0 transition-all duration-500 relative md:rounded-[16px] bg-zinc-900 light:bg-white w-full h-full overflow-hidden border-none light:border-solid light:border light:border-theme-modal-border">
+        <div className="flex-1 min-w-0 transition-all duration-500 relative bg-white text-gray-900 w-full h-full overflow-hidden">
           {isMobile && <SidebarMobileHeader />}
           <WorkspaceModelPicker workspaceSlug={workspace?.slug} />
           <DnDFileUploaderWrapper>
             <div className="flex flex-col h-full w-full items-center justify-center">
-              <div className="flex flex-col items-center w-full max-w-[750px]">
-                <h1 className="text-white text-2xl md:text-[32px] md:leading-10 mb-11 text-center">
+              <div className="flex flex-col items-center w-full max-w-[800px] px-4">
+                <h1 className="text-gray-900 font-normal text-2xl md:text-[32px] md:leading-10 mb-11 text-center">
                   {greeting}
                 </h1>
                 <PromptInput
@@ -384,11 +384,11 @@ function NoWorkspacesAssigned() {
   const { t } = useTranslation();
   return (
     <div
-      style={{ height: isMobile ? "100%" : "calc(100% - 32px)" }}
-      className="transition-all duration-500 relative md:ml-[2px] md:mr-[16px] md:my-[16px] md:rounded-[16px] bg-zinc-900 light:bg-white w-full h-full overflow-hidden"
+      style={{ height: "100%" }}
+      className="transition-all duration-500 relative bg-white text-gray-900 w-full h-full overflow-hidden"
     >
       <div className="flex flex-col h-full w-full items-center justify-center">
-        <p className="text-white/60 text-sm text-center whitespace-pre-line">
+        <p className="text-gray-600 text-sm text-center whitespace-pre-line">
           {t("home.notAssigned")}
         </p>
       </div>

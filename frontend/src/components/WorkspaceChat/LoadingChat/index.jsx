@@ -30,13 +30,13 @@ export default function LoadingChat() {
 
   return (
     <div
-      className="transition-all duration-500 relative md:ml-[2px] md:mr-[16px] md:my-[16px] md:rounded-[16px] bg-zinc-900 light:bg-white w-full h-full flex items-center justify-center"
-      style={{ height: isMobile ? "100%" : "calc(100% - 32px)" }}
+      className="transition-all duration-500 relative bg-white text-gray-900 w-full h-full flex items-center justify-center"
+      style={{ height: "100%" }}
     >
       {isMobile && <SidebarMobileHeader />}
       <div
         role="status"
-        className="animate-fade-in flex items-center gap-x-2 text-sm text-zinc-400 light:text-slate-500"
+        className="animate-fade-in flex items-center gap-x-2 text-sm text-gray-500"
       >
         <CircleNotch size={18} weight="bold" className="animate-spin" />
         {/* Screen readers hear one fixed message, not every rotation. */}

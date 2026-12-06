@@ -471,21 +471,21 @@ export default function ChatContainer({
     return (
       <ChatSidebarProvider>
         <div
-          style={{ height: isMobile ? "100%" : "calc(100% - 32px)" }}
-          className="relative flex md:ml-[2px] md:mr-[16px] md:my-[16px] w-full h-full z-[2]"
+          style={{ height: "100%" }}
+          className="relative flex w-full h-full z-[2]"
         >
           <ChatSettingsMenu
             history={chatHistory}
             workspace={workspace}
             threadSlug={activeThreadSlug}
           />
-          <div className="flex-1 min-w-0 relative md:rounded-[16px] bg-zinc-900 light:bg-white w-full h-full overflow-hidden border-none light:border-solid light:border light:border-theme-modal-border">
+          <div className="flex-1 min-w-0 relative bg-white text-gray-900 w-full h-full overflow-hidden">
             {isMobile && <SidebarMobileHeader />}
             <WorkspaceModelPicker workspaceSlug={workspace.slug} />
             <DnDFileUploaderWrapper>
               <div className="flex flex-col h-full w-full items-center justify-center">
-                <div className="flex flex-col items-center w-full max-w-[750px]">
-                  <h1 className="text-white text-2xl md:text-[32px] md:leading-10 mb-11 text-center">
+                <div className="flex flex-col items-center w-full max-w-[800px] px-4">
+                  <h1 className="text-gray-900 font-normal text-2xl md:text-[32px] md:leading-10 mb-11 text-center">
                     {greeting}
                   </h1>
                   <PromptInput
@@ -529,15 +529,15 @@ export default function ChatContainer({
     <ChatSidebarProvider>
       <ActiveGenerationGuard isGenerating={loadingResponse} />
       <div
-        style={{ height: isMobile ? "100%" : "calc(100% - 32px)" }}
-        className="relative flex md:ml-[2px] md:mr-[16px] md:my-[16px] w-full h-full z-[2]"
+        style={{ height: "100%" }}
+        className="relative flex w-full h-full z-[2]"
       >
         <ChatSettingsMenu
           history={chatHistory}
           workspace={workspace}
           threadSlug={activeThreadSlug}
         />
-        <div className="flex-1 min-w-0 relative md:rounded-[16px] bg-zinc-900 light:bg-white text-white light:text-slate-900 h-full overflow-hidden border-none light:border-solid light:border light:border-theme-modal-border">
+        <div className="flex-1 min-w-0 relative bg-white text-gray-900 h-full overflow-hidden">
           {isMobile && <SidebarMobileHeader />}
           <WorkspaceModelPicker workspaceSlug={workspace.slug} />
           <DnDFileUploaderWrapper>

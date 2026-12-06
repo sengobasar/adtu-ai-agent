@@ -123,7 +123,7 @@ const HistoricalMessage = ({
         className={`${isDeleted ? "animate-remove" : ""} flex justify-end w-full group`}
       >
         <div className="py-4 px-4 flex flex-col items-end">
-          <div className="bg-zinc-800 light:bg-slate-100 rounded-[20px] rounded-br-none px-4 py-3.5 max-w-[600px] [&_p]:m-0">
+          <div className="w-fit max-w-[600px] break-words bg-blue-50 text-gray-900 rounded-3xl px-4 py-3 [&_p]:m-0">
             <TruncatableContent>
               <RenderChatContent
                 role={role}
@@ -167,7 +167,7 @@ const HistoricalMessage = ({
             saveChanges={saveEditedMessage}
           />
         ) : (
-          <div className="break-words">
+          <div className="w-fit max-w-[600px] break-words bg-transparent text-gray-900 rounded-2xl px-4 py-3 [&_p]:m-0">
             <HistoricalClarifyingQuestions surveys={clarifyingQuestions} />
             {isUnanswered ? (
               <div className="flex items-center gap-x-1.5 text-xs font-mono text-zinc-400 light:text-slate-500">

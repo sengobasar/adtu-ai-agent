@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { CaretDown } from "@phosphor-icons/react";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { isMobile } from "react-device-detect";
@@ -105,32 +106,25 @@ export default function WorkspaceModelPicker({ workspaceSlug = null }) {
         />
       )}
       <div
-        className={`hidden md:block absolute top-2 z-30 transition-all duration-500 ${
-          sidebarOpen ? "left-3" : "left-11"
+        className={`hidden md:block absolute top-5 z-30 transition-all duration-500 ${
+          sidebarOpen ? "left-4" : "left-11"
         }`}
       >
         <button
           type="button"
           onClick={() => setShowSelector(!showSelector)}
-          className={`group border-none cursor-pointer px-2.5 py-1 flex items-center rounded-full transition-all ${
-            showSelector
-              ? "bg-zinc-700 light:bg-slate-200"
-              : "hover:bg-zinc-700 light:hover:bg-slate-200"
+          className={`group border-none cursor-pointer px-3 py-1.5 flex items-center gap-x-2 rounded-lg transition-all ${
+            showSelector ? "bg-gray-100" : "hover:bg-gray-100"
           }`}
         >
-          <span
-            className={`text-xs ${
-              showSelector
-                ? "text-white light:text-slate-800"
-                : "text-zinc-500 light:text-slate-500 group-hover:text-white light:group-hover:text-slate-800"
-            }`}
-          >
+          <span className="text-lg font-medium text-gray-900">
             {modelName || t("chat_window.select_model")}
           </span>
+          <CaretDown size={16} className="text-gray-600" />
         </button>
 
         {showSelector && (
-          <div className="absolute left-0 top-full mt-1 bg-zinc-800 light:bg-white border border-zinc-700 light:border-slate-300 rounded-xl shadow-lg w-[620px] overflow-hidden">
+          <div className="absolute left-0 top-full mt-1 bg-white text-gray-900 border border-gray-200 rounded-xl shadow-lg w-[620px] overflow-hidden">
             <LLMSelectorModal
               key={refreshKey}
               workspaceSlug={slug}

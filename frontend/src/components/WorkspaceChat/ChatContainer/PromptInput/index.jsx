@@ -336,14 +336,14 @@ export default function PromptInput({
         onSubmit={handleSubmit}
         className={
           centered
-            ? "flex flex-col gap-y-1 rounded-t-lg w-full items-center"
-            : "flex flex-col gap-y-1 rounded-t-lg md:w-full w-full mx-auto max-w-[750px] items-center"
+            ? "flex flex-col gap-y-1 rounded-t-lg w-full max-w-[800px] items-center"
+            : "flex flex-col gap-y-1 rounded-t-lg md:w-full w-full mx-auto max-w-[800px] items-center"
         }
       >
         <div
           className={`flex items-center rounded-lg md:w-full ${centered ? "mb-0" : "mb-4"}`}
         >
-          <div className="relative w-[95vw] md:w-[750px]">
+          <div className="relative w-[95vw] md:w-full max-w-[800px]">
             <ToolsMenu
               workspace={workspace}
               showing={showTools}
@@ -353,7 +353,7 @@ export default function PromptInput({
               centered={centered}
               highlightedIndexRef={toolsHighlightRef}
             />
-            <div className="bg-zinc-800 light:bg-white light:border light:border-slate-300 rounded-[20px] pwa:rounded-3xl flex flex-col px-5 overflow-hidden">
+            <div className="bg-white border border-gray-200 rounded-[24px] shadow-sm flex flex-col px-5 overflow-hidden">
               <AttachmentManager attachments={attachments} />
               <div className="flex items-center">
                 <textarea
@@ -373,11 +373,11 @@ export default function PromptInput({
                   }}
                   value={promptInput}
                   spellCheck={Appearance.get("enableSpellCheck")}
-                  className={`border-none cursor-text max-h-[50vh] md:max-h-[350px] md:min-h-[40px] pt-[20px] w-full leading-5 text-white light:text-slate-600 bg-transparent placeholder:text-white/60 light:placeholder:text-slate-400 resize-none active:outline-none focus:outline-none flex-grow pwa:!text-[16px] ${inputTextSizeClass}`}
+                  className={`border-none cursor-text max-h-[50vh] md:max-h-[350px] md:min-h-[36px] pt-[12px] w-full leading-5 text-gray-900 bg-transparent placeholder:text-gray-400 resize-none active:outline-none focus:outline-none flex-grow pwa:!text-[16px] ${inputTextSizeClass}`}
                   placeholder={t("chat_window.send_message")}
                 />
               </div>
-              <div className="flex justify-between items-center pt-3.5 pb-3">
+              <div className="flex justify-between items-center pt-2 pb-2">
                 <div className="flex items-center gap-x-0.25">
                   <div className="flex items-center gap-x-1">
                     <AttachItem
@@ -450,11 +450,11 @@ function AgentSessionButton({
         data-tooltip-id="agent-session"
         data-tooltip-content={t("chat_window.start_agent_session")}
         aria-label={t("chat_window.start_agent_session")}
-        className="group border-none relative flex justify-center items-center cursor-pointer w-6 h-6 rounded-full hover:bg-zinc-700 light:hover:bg-slate-200"
+        className="group border-none relative flex justify-center items-center cursor-pointer w-7 h-7 rounded-full hover:bg-gray-100"
       >
         <At
           size={18}
-          className="pointer-events-none text-zinc-300 light:text-slate-600 group-hover:text-white light:group-hover:text-slate-600 shrink-0"
+          className="pointer-events-none text-gray-600 group-hover:text-gray-900 shrink-0"
         />
       </button>
       <Tooltip
@@ -484,17 +484,15 @@ function ToolsButton({
         setShowTools(!showTools);
         textareaRef.current?.focus();
       }}
-      className={`group border-none cursor-pointer flex items-center justify-center h-6 px-2 rounded-full ${
-        showTools
-          ? "bg-zinc-700 light:bg-slate-200"
-          : "hover:bg-zinc-700 light:hover:bg-slate-200"
+      className={`group border-none cursor-pointer flex items-center justify-center h-7 px-2 rounded-full ${
+        showTools ? "bg-gray-100" : "hover:bg-gray-100"
       }`}
     >
       <span
         className={`text-sm font-medium ${
           showTools
-            ? "text-white light:text-slate-800"
-            : "text-zinc-300 light:text-slate-600 group-hover:text-white light:group-hover:text-slate-800"
+            ? "text-gray-900"
+            : "text-gray-600 group-hover:text-gray-900"
         }`}
       >
         {t("chat_window.tools")}
@@ -512,10 +510,10 @@ function SendPromptButton({ formRef, promptInput, isDisabled }) {
         ref={formRef}
         type="submit"
         disabled={isDisabled || !promptInput.trim().length}
-        className={`border-none flex justify-center items-center rounded-full w-8 h-8 transition-all ${
+        className={`border-none flex justify-center items-center rounded-full w-10 h-10 transition-all ${
           promptInput.trim().length && !isDisabled
-            ? "cursor-pointer bg-white hover:bg-zinc-200 light:bg-slate-800 light:hover:bg-slate-600"
-            : "cursor-not-allowed bg-zinc-600 light:bg-slate-400"
+            ? "cursor-pointer bg-[#0f172a] hover:bg-slate-700"
+            : "cursor-not-allowed bg-gray-300"
         }`}
         data-tooltip-id="send-prompt"
         data-tooltip-content={
@@ -526,7 +524,7 @@ function SendPromptButton({ formRef, promptInput, isDisabled }) {
         aria-label={t("chat_window.send")}
       >
         <ArrowUp
-          className="w-[18px] h-[18px] pointer-events-none text-zinc-800 light:text-white"
+          className="w-[18px] h-[18px] pointer-events-none text-white"
           weight="bold"
         />
         <span className="sr-only">{t("chat_window.send")}</span>
