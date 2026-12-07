@@ -157,6 +157,11 @@ export function SingleUserRoute({ Component }) {
 export default function PrivateRoute({ Component }) {
   const { isAuthd, shouldRedirectToOnboarding, multiUserMode } =
     useIsAuthenticated();
+
+  useEffect(() => {
+    if (isAuthd === false) window.location.replace("http://localhost:3006");
+  }, [isAuthd]);
+
   if (isAuthd === null) return <FullScreenLoader />;
 
   if (shouldRedirectToOnboarding) {
@@ -172,6 +177,6 @@ export default function PrivateRoute({ Component }) {
       </KeyboardShortcutWrapper>
     </MultiUserModeContext.Provider>
   ) : (
-    <Navigate to={paths.login(true)} />
+    <FullScreenLoader />
   );
 }
