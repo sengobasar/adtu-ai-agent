@@ -22,11 +22,11 @@
   --theme-sidebar-item-selected: rgba(255, 255, 255, 0.3);
   --theme-sidebar-item-hover: #3f3f42;
   --theme-sidebar-subitem-default: rgba(255, 255, 255, 0.05);
-  --theme-sidebar-subitem-selected: rgba(255, 255, 255, 0.05);
+  --theme-sidebar-subitem-selected: rgba(255, 255, 255, 0.1);
   --theme-sidebar-thread-selected: rgba(255, 255, 255, 0.05);
   --theme-popup-menu-bg: #000000;
 
-  --theme-sidebar-subitem-hover: rgba(255, 255, 255, 0.05);
+  --theme-sidebar-subitem-hover: rgba(255, 255, 255, 0.1);
   --theme-sidebar-border: rgba(255, 255, 255, 0.1);
   --theme-sidebar-item-workspace-active: #ffffff;
   --theme-sidebar-item-workspace-inactive: #ffffff;
@@ -129,10 +129,10 @@
   --theme-sidebar-item-workspace-inactive: #7a7d7e;
 
   --theme-sidebar-subitem-default: transparent;
-  --theme-sidebar-subitem-selected: #e2e7ee;
+  --theme-sidebar-subitem-selected: rgba(255, 255, 255, 0.1);
   --theme-sidebar-thread-selected: #ffffff;
-  --theme-sidebar-subitem-hover: #e2e7ee;
-  --theme-sidebar-border: #d3d4d4;
+  --theme-sidebar-subitem-hover: rgba(255, 255, 255, 0.1);
+  --theme-sidebar-border: rgba(255, 255, 255, 0.1);
 
   --theme-sidebar-footer-icon: #ffffff;
   --theme-sidebar-footer-icon-fill: #6e6f6f;

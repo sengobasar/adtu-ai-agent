@@ -92,8 +92,8 @@ export default function FolderRow({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`text-theme-text-primary text-xs grid grid-cols-12 py-2 pl-3.5 pr-8 hover:bg-theme-file-picker-hover cursor-pointer file-row ${
-          selected || partial ? "selected light:text-white !text-white" : ""
+        className={`text-slate-800 text-xs grid grid-cols-12 py-2 pl-3.5 pr-8 hover:bg-slate-100 cursor-pointer file-row ${
+          selected || partial ? "selected !text-slate-900" : ""
         } ${
           isDropTarget
             ? "outline-dashed outline-2 -outline-offset-2 outline-sky-400 bg-sky-400/10"
@@ -102,14 +102,14 @@ export default function FolderRow({
       >
         <div
           className={`col-span-6 flex gap-x-[4px] items-center ${
-            selected || partial ? "!text-white" : "text-theme-text-primary"
+            selected || partial ? "!text-slate-900" : "text-slate-800"
           }`}
         >
           <div
-            className={`shrink-0 w-3 h-3 rounded border-[1px] border-solid border-white ${
+            className={`shrink-0 w-3 h-3 rounded border-[1px] border-solid border-slate-400 ${
               selected || partial
-                ? "text-white"
-                : "text-theme-text-primary light:invert"
+                ? "text-slate-800"
+                : "text-slate-700"
             } flex justify-center items-center cursor-pointer`}
             role="checkbox"
             aria-checked={partial ? "mixed" : selected}
@@ -139,8 +139,8 @@ export default function FolderRow({
           </p>
           {displayCount > 0 && (
             <span
-              className={`text-theme-text-secondary text-[10px] font-medium ml-1.5 shrink-0 ${
-                selected || partial ? "light:!text-white" : ""
+              className={`text-slate-500 text-[10px] font-medium ml-1.5 shrink-0 ${
+                selected || partial ? "" : ""
               }`}
             >
               ({displayCount})
@@ -158,7 +158,7 @@ export default function FolderRow({
         <p className="col-span-2 pl-2" />
       </tr>
       {expanded && loading && files.length === 0 && (
-        <tr className="text-theme-text-secondary text-xs py-2 pl-8 pr-8">
+        <tr className="text-slate-500 text-xs py-2 pl-8 pr-8">
           <td className="flex items-center gap-x-2 py-2 pl-8">
             <CircleNotch size={14} className="animate-spin" weight="bold" />
             <span>{t("common.loading")}...</span>
@@ -176,7 +176,7 @@ export default function FolderRow({
           />
         ))}
       {expanded && hasMore && (
-        <tr className="text-theme-text-secondary text-xs py-1 pl-8 pr-8">
+        <tr className="text-slate-500 text-xs py-1 pl-8 pr-8">
           <td className="py-1 pl-8">
             <button
               onClick={(event) => {
@@ -184,7 +184,7 @@ export default function FolderRow({
                 onLoadMore(item.name);
               }}
               disabled={loading}
-              className="border-none bg-transparent text-xs text-theme-text-secondary hover:text-white cursor-pointer underline disabled:opacity-50 p-0"
+              className="border-none bg-transparent text-xs text-slate-500 hover:text-slate-800 cursor-pointer underline disabled:opacity-50 p-0"
             >
               {loading
                 ? `${t("common.loading")}...`

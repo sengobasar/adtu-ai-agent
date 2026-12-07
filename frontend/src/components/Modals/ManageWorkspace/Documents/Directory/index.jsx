@@ -403,7 +403,7 @@ export default function Directory({
       <div className="px-8 pb-8" onContextMenu={handleContextMenu}>
         <div className="flex flex-col gap-y-6">
           <div className="flex items-center justify-between w-[560px] px-5 relative">
-            <h3 className="text-white text-base font-bold">
+            <h3 className="text-slate-800 text-base font-bold">
               {t("connectors.directory.my-documents")}
             </h3>
             <div className="relative">
@@ -411,32 +411,32 @@ export default function Directory({
                 type="search"
                 placeholder={t("connectors.directory.search-document")}
                 onChange={handleSearch}
-                className="border-none search-input bg-theme-settings-input-bg text-white placeholder:text-theme-settings-input-placeholder focus:outline-primary-button active:outline-primary-button outline-none text-sm rounded-lg pl-9 pr-2.5 py-2 w-[250px] h-[32px] light:border-theme-modal-border light:border"
+                className="border search-input bg-slate-100 text-slate-800 placeholder:text-slate-400 border-slate-200 focus:outline-none text-sm rounded-lg pl-9 pr-2.5 py-2 w-[250px] h-[32px]"
               />
               {searching ? (
                 <CircleNotch
                   size={14}
-                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white animate-spin"
+                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-800 animate-spin"
                   weight="bold"
                 />
               ) : (
                 <MagnifyingGlass
                   size={14}
-                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white"
+                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-800"
                   weight="bold"
                 />
               )}
             </div>
             <button
-              className="border-none flex items-center gap-x-2 cursor-pointer px-[14px] py-[7px] -mr-[14px] rounded-lg hover:bg-theme-sidebar-subitem-hover z-20 relative"
+              className="border-none flex items-center gap-x-2 cursor-pointer px-[14px] py-[7px] -mr-[14px] rounded-lg bg-[#1E2A5E] text-white hover:bg-[#2A387A] z-20 relative"
               onClick={openFolderModal}
             >
               <Plus
                 size={18}
                 weight="bold"
-                className="text-theme-text-primary light:text-[#0ba5ec]"
+                className="text-white"
               />
-              <div className="text-theme-text-primary light:text-[#0ba5ec] text-xs font-bold leading-[18px]">
+              <div className="text-white text-xs font-bold leading-[18px]">
                 {t("connectors.directory.new-folder")}
               </div>
             </button>
@@ -444,21 +444,21 @@ export default function Directory({
 
           {/* Focusable so shortcuts apply to the last-clicked panel. */}
           <div
-            className="relative w-[560px] h-[310px] bg-theme-settings-input-bg rounded-2xl overflow-hidden border border-theme-modal-border outline-none focus-within:border-cyan-300/80"
+            className="relative w-[560px] h-[310px] bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm outline-none focus-within:border-blue-300"
             tabIndex={-1}
             onKeyDown={handleKeyDown}
           >
-            <div className="absolute top-0 left-0 right-0 z-10 rounded-t-2xl text-theme-text-primary text-xs grid grid-cols-12 py-2 px-8 border-b border-white/20 light:border-theme-modal-border bg-theme-settings-input-bg">
+            <div className="absolute top-0 left-0 right-0 z-10 rounded-t-2xl text-slate-600 text-xs grid grid-cols-12 py-2 px-8 border-b border-slate-200 bg-slate-50">
               <p className="col-span-6">Name</p>
               {searchResults ? (
-                <p className="col-span-6 text-right text-theme-text-secondary">
+                <p className="col-span-6 text-right text-slate-500">
                   {t(`connectors.directory.search-results`, {
                     count: searchResultCount,
                   })}
                 </p>
               ) : (
                 totalDocCount > 0 && (
-                  <p className="col-span-6 text-right text-theme-text-secondary">
+                  <p className="col-span-6 text-right text-slate-500">
                     {t(`connectors.directory.total-documents`, {
                       count: totalDocCount,
                     })}
@@ -501,7 +501,7 @@ export default function Directory({
                 ))
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
-                  <p className="text-white text-opacity-40 text-sm font-medium">
+                  <p className="text-slate-400 text-sm font-medium">
                     {t("connectors.directory.no-documents")}
                   </p>
                 </div>
@@ -510,9 +510,9 @@ export default function Directory({
 
             {/* Non-blocking status strip - mutations never blank the tree. */}
             {!!busyMessage && (
-              <div className="absolute top-8 left-0 right-0 z-20 flex items-center justify-center gap-x-2 bg-theme-bg-secondary/95 border-b border-theme-modal-border py-1.5">
+              <div className="absolute top-8 left-0 right-0 z-20 flex items-center justify-center gap-x-2 bg-slate-50 border-b border-slate-200 py-1.5">
                 <CircleNotch size={12} className="animate-spin" weight="bold" />
-                <p className="text-theme-text-primary text-xs font-medium">
+                <p className="text-slate-800 text-xs font-medium">
                   {busyMessage}
                 </p>
               </div>
@@ -520,13 +520,13 @@ export default function Directory({
 
             {hasSelection && (
               <div className="absolute bottom-[12px] left-0 right-0 flex justify-center pointer-events-none">
-                <div className="mx-auto bg-white/40 light:bg-white rounded-lg py-1 px-2 pointer-events-auto light:shadow-lg">
+                <div className="mx-auto bg-white shadow-lg border border-slate-200 rounded-lg py-1 px-2 pointer-events-auto">
                   <div className="flex flex-row items-center gap-x-2">
                     <button
                       onClick={moveToWorkspace}
                       onMouseEnter={() => setHighlightWorkspace(true)}
                       onMouseLeave={() => setHighlightWorkspace(false)}
-                      className="border-none text-sm font-semibold bg-white light:bg-[#E0F2FE] h-[30px] px-2.5 rounded-lg hover:bg-neutral-800/80 hover:text-white light:text-[#026AA2] light:hover:bg-[#026AA2] light:hover:text-white"
+                      className="border-none text-sm font-semibold bg-slate-100 text-slate-800 h-[30px] px-2.5 rounded-lg hover:bg-[#1E2A5E] hover:text-white"
                     >
                       {t("connectors.directory.move-workspace")}
                     </button>
@@ -535,9 +535,9 @@ export default function Directory({
                         onClick={() =>
                           setShowFolderSelection(!showFolderSelection)
                         }
-                        className="border-none text-sm font-semibold bg-white light:bg-[#E0F2FE] h-[32px] w-[32px] rounded-lg text-dark-text hover:bg-neutral-800/80 hover:text-white light:text-[#026AA2] light:hover:bg-[#026AA2] light:hover:text-white flex justify-center items-center group"
+                        className="border-none text-sm font-semibold bg-slate-100 text-slate-800 h-[32px] w-[32px] rounded-lg hover:bg-[#1E2A5E] hover:text-white flex justify-center items-center group"
                       >
-                        <MoveToFolderIcon className="text-dark-text light:text-[#026AA2] group-hover:text-white" />
+                        <MoveToFolderIcon className="text-[#1E2A5E] group-hover:text-slate-800" />
                       </button>
                       {showFolderSelection && (
                         <FolderSelectionPopup
@@ -549,7 +549,7 @@ export default function Directory({
                     </div>
                     <button
                       onClick={deleteFiles}
-                      className="border-none text-sm font-semibold bg-white light:bg-[#E0F2FE] h-[32px] w-[32px] rounded-lg text-dark-text hover:bg-neutral-800/80 hover:text-white light:text-[#026AA2] light:hover:bg-[#026AA2] light:hover:text-white flex justify-center items-center"
+                      className="border-none text-sm font-semibold bg-slate-100 text-slate-800 h-[32px] w-[32px] rounded-lg hover:bg-[#1E2A5E] hover:text-white flex justify-center items-center"
                     >
                       <Trash size={18} weight="bold" />
                     </button>
@@ -594,13 +594,13 @@ function DirectoryTooltips() {
       id="directory-item"
       place="bottom"
       delayShow={800}
-      className="tooltip invert light:invert-0 z-99 max-w-[300px]"
+      className="tooltip  z-99 max-w-[300px]"
       render={({ content }) => {
         const data = safeJsonParse(content, null);
         if (!data) return null;
         return (
           <div className="text-xs">
-            <p className="text-white light:invert font-medium break-all">
+            <p className="text-slate-800  font-medium break-all">
               {data.title}
             </p>
             <div className="flex flex-col mt-1">

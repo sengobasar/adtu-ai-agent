@@ -103,31 +103,31 @@ export default function UploadFile({
   return (
     <div>
       <div
-        className={`w-[560px] border-dashed border-[2px] border-theme-modal-border light:border-[#686C6F] rounded-2xl bg-theme-bg-primary transition-colors duration-300 p-3 ${
+        className={`w-[560px] rounded-2xl p-3 transition-colors duration-300 ${
           ready
-            ? " light:bg-[#E0F2FE] cursor-pointer hover:bg-theme-bg-secondary light:hover:bg-transparent"
-            : "cursor-not-allowed"
+            ? "border-dashed border-2 border-blue-300 bg-blue-50 hover:bg-blue-100 cursor-pointer transition-colors"
+            : "border border-slate-200 bg-slate-100 shadow-sm cursor-not-allowed"
         }`}
         {...getRootProps()}
       >
         <input {...getInputProps()} />
         {ready === false ? (
           <div className="flex flex-col items-center justify-center h-full">
-            <CloudArrowUp className="w-8 h-8 text-white/80 light:invert" />
-            <div className="text-white text-opacity-80 text-sm font-semibold py-1">
+            <CloudArrowUp className="w-8 h-8 text-slate-400" />
+            <div className="text-slate-800 text-sm font-semibold py-1">
               {t("connectors.upload.processor-offline")}
             </div>
-            <div className="text-white text-opacity-60 text-xs font-medium py-1 px-20 text-center">
+            <div className="text-slate-500 text-xs font-medium py-1 px-20 text-center">
               {t("connectors.upload.processor-offline-desc")}
             </div>
           </div>
         ) : files.length === 0 ? (
           <div className="flex flex-col items-center justify-center">
-            <CloudArrowUp className="w-8 h-8 text-white/80 light:invert" />
-            <div className="text-white text-opacity-80 text-sm font-semibold py-1">
+            <CloudArrowUp className="w-8 h-8 text-blue-500" />
+            <div className="text-slate-800 text-sm font-semibold py-1">
               {t("connectors.upload.click-upload")}
             </div>
-            <div className="text-white text-opacity-60 text-xs font-medium py-1">
+            <div className="text-slate-500 text-xs font-medium py-1">
               {t("connectors.upload.file-types")}
             </div>
           </div>
@@ -150,7 +150,7 @@ export default function UploadFile({
           </div>
         )}
       </div>
-      <div className="text-center text-white text-opacity-50 text-xs font-medium w-[560px] py-2">
+      <div className="text-center text-slate-500 text-xs font-medium w-[560px] py-2">
         {t("connectors.upload.or-submit-link")}
       </div>
       <form onSubmit={handleSendLink} className="flex gap-x-2">
@@ -160,21 +160,21 @@ export default function UploadFile({
           // Not type="url" - that would force the user to type the protocol.
           type="text"
           inputMode="url"
-          className="border-none disabled:bg-theme-settings-input-bg disabled:text-theme-settings-input-placeholder bg-theme-settings-input-bg text-white placeholder:text-theme-settings-input-placeholder text-sm rounded-lg focus:outline-primary-button active:outline-primary-button outline-none block w-3/4 p-2.5"
+          className="bg-slate-100 text-slate-800 placeholder:text-slate-400 border border-slate-200 rounded-lg p-2.5 text-sm outline-none focus:border-[#1E2A5E] block w-3/4"
           placeholder={t("connectors.upload.placeholder-link")}
           autoComplete="off"
         />
         <button
           disabled={fetchingUrl}
           type="submit"
-          className="disabled:bg-white/20 disabled:text-slate-300 disabled:border-slate-400 disabled:cursor-wait bg bg-transparent hover:bg-slate-200 hover:text-slate-800 w-auto border border-white light:border-theme-modal-border text-sm text-white p-2.5 rounded-lg"
+          className="bg-[#1E2A5E] hover:bg-[#2A387A] text-white text-sm font-medium p-2.5 px-4 rounded-lg disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-wait"
         >
           {fetchingUrl
             ? t("connectors.upload.fetching")
             : t("connectors.upload.fetch-website")}
         </button>
       </form>
-      <div className="mt-6 text-center text-white text-opacity-80 text-xs font-medium w-[560px]">
+      <div className="mt-6 text-center text-slate-500 text-xs font-medium w-[560px]">
         {t("connectors.upload.privacy-notice")}
       </div>
     </div>

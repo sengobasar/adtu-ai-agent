@@ -177,8 +177,8 @@ export default function DocumentSettings({ workspace, variant = "default" }) {
         setHighlightWorkspace={setHighlightWorkspace}
         moveToWorkspace={moveSelectedItemsToWorkspace}
       />
-      <div className="upload-modal-arrow">
-        <ArrowsDownUp className="text-white text-base font-bold rotate-90 w-11 h-11" />
+      <div className="upload-modal-arrow flex items-center justify-center px-2 text-slate-500">
+        <ArrowsDownUp className="text-slate-500 text-base font-bold rotate-90 w-11 h-11" />
       </div>
       <WorkspaceDirectory
         workspace={workspace}
@@ -205,9 +205,9 @@ function MobileTabs({ selected, onSelect, workspaceDocCount, hasChanges }) {
   const { t } = useTranslation();
   return (
     <div className="shrink-0 px-4 pb-4">
-      <div className="relative grid grid-cols-2 p-1 rounded-xl bg-zinc-800 light:bg-slate-100">
+      <div className="relative grid grid-cols-2 p-1 rounded-xl bg-slate-100">
         <div
-          className={`absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-zinc-700 light:bg-white light:shadow-sm transition-transform duration-200 ease-in-out ${
+          className={`absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-white shadow-sm transition-transform duration-200 ease-in-out ${
             selected === "workspace" ? "translate-x-full" : "translate-x-0"
           }`}
         />
@@ -225,8 +225,8 @@ function MobileTabs({ selected, onSelect, workspaceDocCount, hasChanges }) {
           <span
             className={
               hasChanges
-                ? "text-sky-400 light:text-sky-600"
-                : "text-zinc-400 light:text-slate-500"
+                ? "text-blue-600"
+                : "text-slate-500"
             }
           >
             {workspaceDocCount}
@@ -244,8 +244,8 @@ function MobileTab({ active, onClick, children }) {
       onClick={onClick}
       className={`border-none bg-transparent relative h-9 flex items-center justify-center gap-x-1.5 rounded-lg text-sm font-medium transition-colors duration-200 ${
         active
-          ? "text-slate-50 light:text-slate-900"
-          : "text-zinc-400 light:text-slate-500"
+          ? "text-slate-900"
+          : "text-slate-500"
       }`}
     >
       {children}

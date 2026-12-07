@@ -185,14 +185,14 @@ function WorkspaceDirectory({
     return (
       <div className="px-8">
         <div className="flex items-center justify-start w-[560px]">
-          <h3 className="text-white text-base font-bold ml-5">
+          <h3 className="text-slate-800 text-base font-bold ml-5">
             {workspace.name}
           </h3>
         </div>
-        <div className="relative w-[560px] h-[445px] bg-theme-settings-input-bg rounded-2xl mt-5 border border-theme-modal-border">
+        <div className="relative w-[560px] h-[445px] bg-white shadow-sm rounded-2xl mt-5 border border-slate-200">
           <div className="w-full h-[calc(100%-40px)] flex items-center justify-center flex-col gap-y-5">
             <PreLoader />
-            <p className="text-theme-text-primary text-sm font-semibold animate-pulse text-center w-1/3">
+            <p className="text-slate-600 text-sm font-semibold animate-pulse text-center w-1/3">
               {loadingMessage}
             </p>
           </div>
@@ -205,17 +205,17 @@ function WorkspaceDirectory({
     return (
       <div className="px-8">
         <div className="flex items-center justify-start w-[560px]">
-          <h3 className="text-white text-base font-bold ml-5">
+          <h3 className="text-slate-800 text-base font-bold ml-5">
             {workspace.name}
           </h3>
         </div>
-        <div className="relative w-[560px] h-[445px] bg-theme-settings-input-bg rounded-2xl mt-5 border border-theme-modal-border">
-          <div className="text-white/80 text-xs grid grid-cols-12 py-2 px-3.5 border-b border-white/20 light:border-theme-modal-border bg-theme-settings-input-bg sticky top-0 z-10 rounded-t-2xl">
+        <div className="relative w-[560px] h-[445px] bg-white shadow-sm rounded-2xl mt-5 border border-slate-200">
+          <div className="text-slate-600 text-xs grid grid-cols-12 py-2 px-3.5 border-b border-slate-200 bg-slate-50 sticky top-0 z-10 rounded-t-2xl">
             <div className="col-span-8 flex items-center gap-x-[4px]">
               <div className="shrink-0 w-3 h-3" />
-              <p className="ml-[7px] text-theme-text-primary">Name</p>
+              <p className="ml-[7px] text-slate-700">Name</p>
             </div>
-            <p className="col-span-4 text-right text-theme-text-primary pr-1">
+            <p className="col-span-4 text-right text-slate-700 pr-1">
               Status
             </p>
           </div>
@@ -236,12 +236,12 @@ function WorkspaceDirectory({
         </div>
         {hasChanges && movedItems.length > 0 && (
           <div className="flex items-center justify-between w-[560px] mt-3">
-            <p className="text-theme-text-secondary text-sm">
+            <p className="text-slate-500 text-sm">
               {movedItems.length} additional file(s) ready to embed
             </p>
             <button
               onClick={handleSaveChanges}
-              className="border border-slate-200 px-5 py-1.5 rounded-lg text-white text-sm items-center flex gap-x-2 hover:bg-slate-200 hover:text-slate-800 focus:ring-gray-800"
+              className="bg-[#1E2A5E] text-white text-sm items-center flex gap-x-2 px-5 py-1.5 rounded-lg border-none hover:bg-[#2A387A]"
             >
               Add to queue
             </button>
@@ -255,7 +255,7 @@ function WorkspaceDirectory({
     <>
       <div className="px-8">
         <div className="flex items-center justify-start w-[560px]">
-          <h3 className="text-white text-base font-bold ml-5">
+          <h3 className="text-slate-800 text-base font-bold ml-5">
             {workspace.name}
           </h3>
         </div>
@@ -267,16 +267,16 @@ function WorkspaceDirectory({
           />
           {/* Focusable so shortcuts apply to the last-clicked panel. */}
           <div
-            className="relative w-full h-full bg-theme-settings-input-bg rounded-2xl overflow-hidden border border-theme-modal-border outline-none focus-within:border-cyan-300/80"
+            className="relative w-full h-full bg-white shadow-sm rounded-2xl overflow-hidden border border-slate-200 outline-none focus-within:border-blue-300"
             tabIndex={-1}
             onKeyDown={handleKeyDown}
           >
-            <div className="text-white/80 text-xs grid grid-cols-12 py-2 px-3.5 border-b border-white/20 light:border-theme-modal-border bg-theme-settings-input-bg sticky top-0 z-10">
+            <div className="text-slate-600 text-xs grid grid-cols-12 py-2 px-3.5 border-b border-slate-200 bg-slate-50 sticky top-0 z-10">
               <div className="col-span-10 flex items-center gap-x-[4px]">
                 {!hasChanges &&
                 files.items.some((folder) => folder.items.length > 0) ? (
                   <div
-                    className={`shrink-0 w-3 h-3 rounded border-[1px] border-solid border-white text-theme-text-primary light:invert flex justify-center items-center cursor-pointer`}
+                    className={`shrink-0 w-3 h-3 rounded border-[1px] border-solid border-slate-400 text-slate-700 flex justify-center items-center cursor-pointer`}
                     role="checkbox"
                     aria-checked={
                       Object.keys(selectedItems).length ===
@@ -292,15 +292,15 @@ function WorkspaceDirectory({
                       files.items.reduce(
                         (sum, folder) => sum + folder.items.length,
                         0
-                      ) && <div className="w-2 h-2 bg-white rounded-[2px]" />}
+                      ) && <div className="w-2 h-2 bg-[#1E2A5E] rounded-[2px]" />}
                   </div>
                 ) : (
                   <div className="shrink-0 w-3 h-3" />
                 )}
-                <p className="ml-[7px] text-theme-text-primary">Name</p>
+                <p className="ml-[7px] text-slate-700">Name</p>
               </div>
               {embeddedDocCount > 0 && (
-                <p className="col-span-2 text-right text-theme-text-secondary pr-2">
+                <p className="col-span-2 text-right text-slate-500 pr-2">
                   {t(`connectors.directory.total-documents`, {
                     count: embeddedDocCount,
                   })}
@@ -328,7 +328,7 @@ function WorkspaceDirectory({
                 ))
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
-                  <p className="text-white text-opacity-40 text-sm font-medium">
+                  <p className="text-slate-400 text-sm font-medium">
                     {t("connectors.directory.no_docs")}
                   </p>
                 </div>
@@ -337,11 +337,11 @@ function WorkspaceDirectory({
 
             {Object.keys(selectedItems).length > 0 && !hasChanges && (
               <div className="absolute bottom-[12px] left-0 right-0 flex justify-center pointer-events-none">
-                <div className="mx-auto bg-white/40 light:bg-white rounded-lg py-1 px-2 pointer-events-auto light:shadow-lg">
+                <div className="mx-auto bg-white shadow-lg border border-slate-200 rounded-lg py-1 px-2 pointer-events-auto">
                   <div className="flex flex-row items-center gap-x-2">
                     <button
                       onClick={toggleSelectAll}
-                      className="border-none text-sm font-semibold bg-white light:bg-[#E0F2FE] h-[30px] px-2.5 rounded-lg hover:bg-neutral-800/80 hover:text-white light:text-[#026AA2] light:hover:bg-[#026AA2] light:hover:text-white"
+                      className="border-none text-sm font-semibold bg-slate-100 text-slate-800 h-[30px] px-2.5 rounded-lg hover:bg-[#1E2A5E] hover:text-white"
                     >
                       {Object.keys(selectedItems).length ===
                       files.items.reduce(
@@ -353,7 +353,7 @@ function WorkspaceDirectory({
                     </button>
                     <button
                       onClick={removeSelectedItems}
-                      className="border-none text-sm font-semibold bg-white light:bg-[#E0F2FE] h-[30px] px-2.5 rounded-lg hover:bg-neutral-800/80 hover:text-white light:text-[#026AA2] light:hover:bg-[#026AA2] light:hover:text-white"
+                      className="border-none text-sm font-semibold bg-slate-100 text-slate-800 h-[30px] px-2.5 rounded-lg hover:bg-[#1E2A5E] hover:text-white"
                     >
                       {t("connectors.directory.remove_selected")}
                     </button>
@@ -367,7 +367,7 @@ function WorkspaceDirectory({
           <div className="flex items-center justify-end py-6">
             <button
               onClick={(e) => handleSaveChanges(e)}
-              className="border border-slate-200 px-5 py-2.5 rounded-lg text-white text-sm items-center flex gap-x-2 hover:bg-slate-200 hover:text-slate-800 focus:ring-gray-800"
+              className="bg-[#1E2A5E] text-white text-sm items-center flex gap-x-2 px-5 py-2.5 rounded-lg border-none hover:bg-[#2A387A]"
             >
               {t("connectors.directory.save_embed")}
             </button>
@@ -412,7 +412,7 @@ const PinAlert = memo(() => {
         onClose={dismissAlert}
       />
       <ModalBody>
-        <div className="w-full text-zinc-300 light:text-slate-700 text-md flex flex-col gap-y-2">
+        <div className="w-full text-slate-700 text-md flex flex-col gap-y-2">
           <p>
             <span
               dangerouslySetInnerHTML={{
@@ -470,7 +470,7 @@ const DocumentWatchAlert = memo(() => {
         onClose={dismissAlert}
       />
       <ModalBody>
-        <div className="w-full text-zinc-300 light:text-slate-700 text-md flex flex-col gap-y-2">
+        <div className="w-full text-slate-700 text-md flex flex-col gap-y-2">
           <p>
             <span
               dangerouslySetInnerHTML={{
@@ -511,13 +511,13 @@ function WorkspaceDocumentTooltips() {
         id="ws-directory-item"
         place="bottom"
         delayShow={800}
-        className="tooltip invert light:invert-0 z-99 max-w-[200px]"
+        className="tooltip z-99 max-w-[200px]"
         render={({ content }) => {
           const data = safeJsonParse(content, null);
           if (!data) return null;
           return (
             <div className="text-xs">
-              <p className="text-white light:invert font-medium break-all">
+              <p className="text-slate-700 font-medium break-all">
                 {data.title}
               </p>
               <div className="flex mt-1 gap-x-2">
@@ -536,19 +536,19 @@ function WorkspaceDocumentTooltips() {
         id="watch-changes"
         place="bottom"
         delayShow={300}
-        className="tooltip invert !text-xs"
+        className="tooltip !text-xs"
       />
       <Tooltip
         id="pin-document"
         place="bottom"
         delayShow={300}
-        className="tooltip invert !text-xs"
+        className="tooltip !text-xs"
       />
       <Tooltip
         id="remove-document"
         place="bottom"
         delayShow={300}
-        className="tooltip invert !text-xs"
+        className="tooltip !text-xs"
       />
     </>
   );

@@ -48,7 +48,7 @@ function QuickActionButton({ label, onClick, show = true }) {
     <button
       type="button"
       onClick={onClick}
-      className="px-4 py-2 rounded-full bg-white border border-gray-200 text-gray-700 text-sm font-normal leading-5 hover:bg-gray-50 hover:border-gray-300 transition-colors shadow-sm"
+      className="px-4 py-2 rounded-full bg-slate-200 text-slate-700 text-sm font-normal leading-5 hover:bg-slate-300 transition-colors shadow-sm"
     >
       {label}
     </button>

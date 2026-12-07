@@ -55,14 +55,14 @@ export default function Footer() {
               to={paths.github()}
               target="_blank"
               rel="noreferrer"
-              className="transition-all duration-300 p-2 rounded-full bg-theme-sidebar-footer-icon hover:bg-theme-sidebar-footer-icon-hover"
+              className="transition-all duration-300 p-2 rounded-full bg-white/10 text-white hover:bg-white/20"
               aria-label="Find us on GitHub"
               data-tooltip-id="footer-item"
               data-tooltip-content="View Source Code"
             >
               <GithubLogo
                 weight="fill"
-                className="h-5 w-5 text-white light:text-slate-800"
+                className="h-5 w-5 text-white"
               />
             </Link>
           </div>
@@ -71,14 +71,14 @@ export default function Footer() {
               to={paths.docs()}
               target="_blank"
               rel="noreferrer"
-              className="transition-all duration-300 p-2 rounded-full bg-theme-sidebar-footer-icon hover:bg-theme-sidebar-footer-icon-hover"
+              className="transition-all duration-300 p-2 rounded-full bg-white/10 text-white hover:bg-white/20"
               aria-label="Docs"
               data-tooltip-id="footer-item"
               data-tooltip-content="Open AnythingLLM help docs"
             >
               <BookOpen
                 weight="fill"
-                className="h-5 w-5 text-white light:text-slate-800"
+                className="h-5 w-5 text-white"
               />
             </Link>
           </div>
@@ -87,14 +87,14 @@ export default function Footer() {
               to={paths.discussions()}
               target="_blank"
               rel="noreferrer"
-              className="transition-all duration-300 p-2 rounded-full bg-theme-sidebar-footer-icon hover:bg-theme-sidebar-footer-icon-hover"
+              className="transition-all duration-300 p-2 rounded-full bg-white/10 text-white hover:bg-white/20"
               aria-label="Join the discussion on GitHub"
               data-tooltip-id="footer-item"
               data-tooltip-content="Join the AnythingLLM community discussions"
             >
               <ChatsCircle
                 weight="fill"
-                className="h-5 w-5 text-white light:text-slate-800"
+                className="h-5 w-5 text-white"
               />
             </Link>
           </div>
@@ -119,14 +119,13 @@ export default function Footer() {
             href={item.url}
             target="_blank"
             rel="noreferrer"
-            className="transition-all duration-300 flex w-fit h-fit p-2 p-2 rounded-full bg-theme-sidebar-footer-icon hover:bg-theme-sidebar-footer-icon-hover hover:border-slate-100"
+            className="transition-all duration-300 flex w-fit h-fit p-2 rounded-full bg-white/10 text-white hover:bg-white/20"
           >
             {React.createElement(
               ICON_COMPONENTS?.[item.icon] ?? ICON_COMPONENTS.Info,
               {
                 weight: "fill",
-                className: "h-5 w-5",
-                color: "var(--theme-sidebar-footer-icon-fill)",
+                className: "h-5 w-5 text-white",
               }
             )}
           </a>

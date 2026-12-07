@@ -35,14 +35,14 @@ export default function NewFolderModal({ closeModal, onCreated }) {
         <div>
           <label
             htmlFor="folderName"
-            className="block mb-1.5 text-sm font-medium text-zinc-50 light:text-slate-700"
+            className="block mb-1.5 text-sm font-medium text-slate-700"
           >
             Folder Name
           </label>
           <input
             name="folderName"
             type="text"
-            className="w-full h-[34px] px-3.5 text-sm rounded-lg outline-none bg-zinc-800 border border-zinc-800 text-zinc-300 placeholder:text-zinc-400 light:bg-white light:border-slate-300 light:text-slate-700 light:placeholder:text-slate-400 focus:border-sky-500 light:focus:border-sky-500"
+            className="w-full h-[34px] px-3.5 text-sm rounded-lg outline-none bg-slate-100 border border-slate-200 text-slate-700 placeholder:text-slate-500 bg-white border-slate-200   focus:border-[#1E2A5E]"
             placeholder="Enter folder name"
             required={true}
             autoComplete="off"

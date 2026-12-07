@@ -88,19 +88,19 @@ export default function MobileDirectory({
               type="search"
               placeholder={t("connectors.directory.search-document")}
               onChange={onSearch}
-              className="search-input w-full h-11 pl-10 pr-3 rounded-xl text-base outline-none border border-transparent bg-zinc-800 light:bg-slate-100 text-slate-50 light:text-slate-900 placeholder:text-zinc-500 light:placeholder:text-slate-400 focus:border-sky-500"
+              className="search-input w-full h-11 pl-10 pr-3 rounded-xl text-base outline-none border border-transparent bg-slate-100 text-slate-900 placeholder:text-slate-8000  focus:border-[#1E2A5E]"
             />
             {searching ? (
               <CircleNotch
                 size={16}
                 weight="bold"
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 animate-spin text-zinc-400 light:text-slate-500"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 animate-spin text-slate-500"
               />
             ) : (
               <MagnifyingGlass
                 size={16}
                 weight="bold"
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 light:text-slate-500"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"
               />
             )}
           </div>
@@ -113,7 +113,7 @@ export default function MobileDirectory({
         </div>
       </div>
 
-      <div className="shrink-0 flex items-center justify-between h-9 px-4 text-xs text-zinc-400 light:text-slate-500">
+      <div className="shrink-0 flex items-center justify-between h-9 px-4 text-xs text-slate-500">
         <p>
           {searchResults
             ? t("connectors.directory.search-results", {
@@ -127,7 +127,7 @@ export default function MobileDirectory({
           <button
             type="button"
             onClick={allSelected ? clearSelection : onSelectAll}
-            className="border-none bg-transparent h-9 -mr-2 px-2 text-xs font-semibold text-sky-400 light:text-sky-700"
+            className="border-none bg-transparent h-9 -mr-2 px-2 text-xs font-semibold text-[#1E2A5E]"
           >
             {allSelected
               ? t("connectors.directory.deselect_all")
@@ -137,7 +137,7 @@ export default function MobileDirectory({
       </div>
 
       {!!busyMessage && (
-        <div className="shrink-0 flex items-center gap-x-2 mx-4 mb-2 px-3 py-2 rounded-xl text-xs font-medium bg-zinc-800 light:bg-slate-100 text-slate-50 light:text-slate-900">
+        <div className="shrink-0 flex items-center gap-x-2 mx-4 mb-2 px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-900">
           <CircleNotch size={14} weight="bold" className="animate-spin" />
           {busyMessage}
         </div>
@@ -228,7 +228,7 @@ function DirectoryContent({
 
   if (rows.length === 0)
     return (
-      <p className="h-full flex items-center justify-center text-sm text-zinc-400 light:text-slate-500">
+      <p className="h-full flex items-center justify-center text-sm text-slate-500">
         {t("connectors.directory.no-documents")}
       </p>
     );

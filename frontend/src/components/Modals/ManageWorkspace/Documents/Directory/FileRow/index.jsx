@@ -20,8 +20,8 @@ function FileRow({ item, selected, folderName, toggleSelection }) {
   return (
     <tr
       onClick={(event) => toggleSelection(item, folderName, event)}
-      className={`text-theme-text-primary text-xs grid grid-cols-12 py-2 pl-8 pr-8 hover:bg-theme-file-picker-hover cursor-pointer file-row ${
-        selected ? "selected light:text-white" : ""
+      className={`text-slate-800 text-xs grid grid-cols-12 py-2 pl-8 pr-8 hover:bg-slate-100 cursor-pointer file-row ${
+        selected ? "selected" : ""
       }`}
     >
       <div
@@ -30,8 +30,8 @@ function FileRow({ item, selected, folderName, toggleSelection }) {
         data-tooltip-content={tooltipContent}
       >
         <div
-          className={`shrink-0 w-3 h-3 rounded border-[1px] border-solid border-white ${
-            selected ? "text-white" : "text-theme-text-primary light:invert"
+          className={`shrink-0 w-3 h-3 rounded border-[1px] border-solid border-slate-400 ${
+            selected ? "text-slate-800" : "text-slate-700"
           } flex justify-center items-center cursor-pointer`}
           role="checkbox"
           aria-checked={selected}
@@ -49,7 +49,7 @@ function FileRow({ item, selected, folderName, toggleSelection }) {
       </div>
       <div className="col-span-2 flex justify-end items-center">
         {item?.cached && (
-          <div className="bg-theme-settings-input-active rounded-3xl">
+          <div className="bg-slate-100 rounded-3xl">
             <p className="text-xs px-2 py-0.5">Cached</p>
           </div>
         )}

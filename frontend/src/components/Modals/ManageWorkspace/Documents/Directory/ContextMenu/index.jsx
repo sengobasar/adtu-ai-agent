@@ -40,17 +40,17 @@ export default function ContextMenu({
         left: `${contextMenu.x}px`,
         zIndex: 1000,
       }}
-      className="bg-theme-bg-secondary border border-theme-modal-border rounded-md shadow-lg"
+      className="bg-slate-50 border border-slate-200 rounded-md shadow-lg"
     >
       <button
         onClick={toggleSelectAll}
-        className="block w-full text-left px-4 py-2 text-sm text-theme-text-primary hover:bg-theme-file-picker-hover"
+        className="block w-full text-left px-4 py-2 text-sm text-slate-800 hover:bg-slate-100"
       >
         {allSelected ? "Unselect All" : "Select All"}
       </button>
       <button
         onClick={closeContextMenu}
-        className="block w-full text-left px-4 py-2 text-sm text-theme-text-primary hover:bg-theme-file-picker-hover"
+        className="block w-full text-left px-4 py-2 text-sm text-slate-800 hover:bg-slate-100"
       >
         Cancel
       </button>

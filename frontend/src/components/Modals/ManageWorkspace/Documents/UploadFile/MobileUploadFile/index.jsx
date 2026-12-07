@@ -42,7 +42,7 @@ export default function MobileUploadFile({
         />
       </div>
       {!ready && (
-        <p className="text-xs text-zinc-400 light:text-slate-500">
+        <p className="text-xs text-slate-500 ">
           {t("connectors.upload.processor-offline")}
         </p>
       )}
@@ -58,12 +58,12 @@ export default function MobileUploadFile({
             autoComplete="off"
             autoCapitalize="off"
             placeholder={t("connectors.upload.placeholder-link")}
-            className="flex-1 min-w-0 h-11 px-3.5 rounded-xl text-base outline-none border border-transparent bg-zinc-800 light:bg-slate-100 text-slate-50 light:text-slate-900 placeholder:text-zinc-500 light:placeholder:text-slate-400 focus:border-sky-500 disabled:opacity-50"
+            className="flex-1 min-w-0 h-11 px-3.5 rounded-xl text-base outline-none border border-transparent bg-slate-100 bg-slate-100 text-slate-50  placeholder:text-slate-8000  focus:border-[#1E2A5E] disabled:opacity-50"
           />
           <button
             disabled={fetchingUrl}
             type="submit"
-            className="border-none h-11 px-4 rounded-xl text-sm font-semibold shrink-0 bg-zinc-50 light:bg-slate-900 text-zinc-950 light:text-white transition-transform duration-100 active:scale-[0.97] disabled:opacity-50"
+            className="border-none h-11 px-4 rounded-xl text-sm font-semibold shrink-0 bg-slate-100 bg-[#1E2A5E] text-zinc-950  transition-transform duration-100 active:scale-[0.97] disabled:opacity-50"
           >
             {fetchingUrl
               ? t("connectors.upload.fetching")
@@ -101,8 +101,8 @@ function UploadButton({ icon: Icon, label, onClick, disabled, active }) {
       disabled={disabled}
       className={`border-none h-11 rounded-xl flex items-center justify-center gap-x-2 text-sm font-medium transition-[transform,background-color] duration-150 active:scale-[0.97] disabled:opacity-50 ${
         active
-          ? "bg-sky-500/15 text-sky-300 light:bg-sky-50 light:text-sky-700"
-          : "bg-zinc-800 light:bg-slate-100 text-slate-50 light:text-slate-900"
+          ? "bg-sky-500/15 text-sky-300 bg-blue-50 text-[#1E2A5E]"
+          : "bg-slate-100 bg-slate-100 text-slate-50 "
       }`}
     >
       <Icon size={18} weight="bold" />

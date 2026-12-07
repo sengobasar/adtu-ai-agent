@@ -277,18 +277,20 @@ function NewThreadButton({ workspace, onNewThread }) {
   return (
     <button
       onClick={onClick}
-      className="w-full flex h-[44px] items-center justify-center gap-x-2 rounded-xl bg-[#1E2A5E] text-white font-medium text-sm transition-colors hover:bg-[#2A387A]"
+      className="w-full flex h-[44px] items-center justify-center gap-x-2 rounded-xl bg-[#1E2A5E] text-white !text-white font-medium text-sm transition-colors hover:bg-[#2A387A]"
     >
       {loading ? (
         <CircleNotch
           weight="bold"
           size={16}
-          className="animate-spin text-white"
+          className="animate-spin text-white !text-white"
         />
       ) : (
-        <Plus size={16} weight="bold" className="text-white" />
+        <Plus size={16} weight="bold" className="text-white !text-white" />
       )}
-      {loading ? "Starting Session..." : "New Session"}
+      <span className="text-white !text-white">
+        {loading ? "Starting Session..." : "New Session"}
+      </span>
     </button>
   );
 }
