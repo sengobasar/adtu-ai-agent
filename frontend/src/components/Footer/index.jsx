@@ -1,8 +1,6 @@
 import System from "@/models/system";
-import paths from "@/utils/paths";
 import {
   BookOpen,
-  ChatsCircle,
   DiscordLogo,
   GithubLogo,
   Briefcase,
@@ -16,7 +14,6 @@ import React, { useEffect, useState } from "react";
 import SettingsButton from "../SettingsButton";
 import { isMobile } from "react-device-detect";
 import { Tooltip } from "react-tooltip";
-import { Link } from "react-router-dom";
 
 export const MAX_ICONS = 3;
 export const ICON_COMPONENTS = {
@@ -50,62 +47,8 @@ export default function Footer() {
     return (
       <div className="flex justify-center mb-2">
         <div className="flex space-x-4">
-          <div className="flex w-fit">
-            <Link
-              to={paths.github()}
-              target="_blank"
-              rel="noreferrer"
-              className="transition-all duration-300 p-2 rounded-full bg-white/10 text-white hover:bg-white/20"
-              aria-label="Find us on GitHub"
-              data-tooltip-id="footer-item"
-              data-tooltip-content="View Source Code"
-            >
-              <GithubLogo
-                weight="fill"
-                className="h-5 w-5 text-white"
-              />
-            </Link>
-          </div>
-          <div className="flex w-fit">
-            <Link
-              to={paths.docs()}
-              target="_blank"
-              rel="noreferrer"
-              className="transition-all duration-300 p-2 rounded-full bg-white/10 text-white hover:bg-white/20"
-              aria-label="Docs"
-              data-tooltip-id="footer-item"
-              data-tooltip-content="Open AnythingLLM help docs"
-            >
-              <BookOpen
-                weight="fill"
-                className="h-5 w-5 text-white"
-              />
-            </Link>
-          </div>
-          <div className="flex w-fit">
-            <Link
-              to={paths.discussions()}
-              target="_blank"
-              rel="noreferrer"
-              className="transition-all duration-300 p-2 rounded-full bg-white/10 text-white hover:bg-white/20"
-              aria-label="Join the discussion on GitHub"
-              data-tooltip-id="footer-item"
-              data-tooltip-content="Join the AnythingLLM community discussions"
-            >
-              <ChatsCircle
-                weight="fill"
-                className="h-5 w-5 text-white"
-              />
-            </Link>
-          </div>
           {!isMobile && <SettingsButton />}
         </div>
-        <Tooltip
-          id="footer-item"
-          place="top"
-          delayShow={300}
-          className="tooltip !text-xs z-99"
-        />
       </div>
     );
   }
