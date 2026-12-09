@@ -252,7 +252,7 @@ body {
     Droid Sans,
     Helvetica Neue,
     sans-serif;
-  background-color: white;
+  background-color: var(--theme-bg-container);
 }
 
 @media (prefers-color-scheme: dark) {
