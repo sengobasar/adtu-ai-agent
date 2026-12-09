@@ -56,7 +56,7 @@ COPY --chown=anythingllm:anythingllm ./docker/.env.example /app/server/.env
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh && \
     chmod +x /usr/local/bin/docker-healthcheck.sh
 
-USER anythingllm
+# USER anythingllm
 WORKDIR /app
 
 # Puppeteer does not ship with an ARM86 compatible build for Chromium
@@ -135,7 +135,7 @@ RUN chmod +x /usr/local/bin/docker-entrypoint.sh && \
 FROM build-${TARGETARCH} AS build
 RUN echo "Running common build flow of AnythingLLM image for all architectures"
 
-USER anythingllm
+# USER anythingllm
 WORKDIR /app
 
 # Install & Build frontend layer
@@ -165,7 +165,7 @@ ENV PUPPETEER_DOWNLOAD_BASE_URL=https://storage.googleapis.com/chrome-for-testin
 RUN yarn install --production --network-timeout 100000 && yarn cache clean
 
 WORKDIR /app
-USER anythingllm
+# USER anythingllm
 
 # Since we are building from backend-build we just need to move built frontend into server/public
 FROM backend-build AS production-build

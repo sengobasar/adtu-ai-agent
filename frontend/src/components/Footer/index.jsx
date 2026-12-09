@@ -12,7 +12,6 @@ import {
 } from "@phosphor-icons/react";
 import React, { useEffect, useState } from "react";
 import SettingsButton from "../SettingsButton";
-import { isMobile } from "react-device-detect";
 import { Tooltip } from "react-tooltip";
 
 export const MAX_ICONS = 3;
@@ -33,21 +32,21 @@ export default function Footer() {
 
   useEffect(() => {
     async function fetchFooterData() {
-      const { footerData } = await System.fetchCustomFooterIcons();
-      setFooterData(footerData);
+      try {
+        const { footerData } = await System.fetchCustomFooterIcons();
+        setFooterData(footerData);
+      } catch {
+        setFooterData([]);
+      }
     }
     fetchFooterData();
   }, []);
-
-  // wait for some kind of non-false response from footer data first
-  // to prevent pop-in.
-  if (footerData === false) return null;
 
   if (!Array.isArray(footerData) || footerData.length === 0) {
     return (
       <div className="flex justify-center mb-2">
         <div className="flex space-x-4">
-          {!isMobile && <SettingsButton />}
+          <SettingsButton />
         </div>
       </div>
     );
@@ -73,7 +72,7 @@ export default function Footer() {
             )}
           </a>
         ))}
-        {!isMobile && <SettingsButton />}
+        <SettingsButton />
       </div>
       <Tooltip
         id="footer-item"
