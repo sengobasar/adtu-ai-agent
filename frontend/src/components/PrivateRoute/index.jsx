@@ -157,12 +157,6 @@ export function SingleUserRoute({ Component }) {
 export default function PrivateRoute({ Component }) {
   const { isAuthd, shouldRedirectToOnboarding, multiUserMode } =
     useIsAuthenticated();
-
-  useEffect(() => {
-    if (isAuthd === false)
-      window.location.replace("https://adtu-counselor.vercel.app");
-  }, [isAuthd]);
-
   if (isAuthd === null) return <FullScreenLoader />;
 
   if (shouldRedirectToOnboarding) {
@@ -178,6 +172,6 @@ export default function PrivateRoute({ Component }) {
       </KeyboardShortcutWrapper>
     </MultiUserModeContext.Provider>
   ) : (
-    <FullScreenLoader />
+    <Navigate to={paths.login(true)} />
   );
 }

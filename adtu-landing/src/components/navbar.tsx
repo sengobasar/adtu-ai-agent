@@ -137,8 +137,8 @@ export function Navbar({ onOpenChat, onOpenCallModal }: NavbarProps) {
   const renderAuthSection = (isMobile?: boolean) => {
     if (!isAuthenticated) {
       return (
-        <Link
-          href="http://localhost:3000/login"
+        <a
+          href="https://adtu-ai-agent-production.up.railway.app"
           onClick={() => setIsMobileMenuOpen(false)}
           className={isMobile
             ? 'w-full py-2.5 bg-[#4c35de] text-white text-sm font-semibold rounded-lg flex items-center justify-center gap-2 shadow-xs'
@@ -146,7 +146,7 @@ export function Navbar({ onOpenChat, onOpenCallModal }: NavbarProps) {
         >
           <span>Log in</span>
           <span className="material-symbols-outlined text-[15px]">arrow_outward</span>
-        </Link>
+        </a>
       );
     }
 
@@ -405,9 +405,9 @@ export function Navbar({ onOpenChat, onOpenCallModal }: NavbarProps) {
                       {link.label}
                     </a>
                   ))}
-                  <Link href="/login" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 bg-slate-50 hover:bg-slate-100 rounded-lg text-center">
+                  <a href="https://adtu-ai-agent-production.up.railway.app" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 bg-slate-50 hover:bg-slate-100 rounded-lg text-center">
                     Staff Portal
-                  </Link>
+                  </a>
                 </div>
 
                 {renderAuthSection(true)}

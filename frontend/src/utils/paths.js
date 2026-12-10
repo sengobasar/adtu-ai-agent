@@ -21,7 +21,7 @@ function applyOptions(path, options = {}) {
 
 export default {
   home: () => {
-    return "https://adtu-counselor.vercel.app";
+    return "/";
   },
   login: (noTry = false) => {
     return `/login${noTry ? "?nt=1" : ""}`;

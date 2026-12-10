@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { Navbar } from '@/components/navbar';
 import {
   BackgroundShader,
@@ -21,14 +20,11 @@ import { CallingAgentModal } from '@/components/calling-agent-modal';
 import { ChatWidget } from '@/components/chat-widget';
 
 export function LandingContent() {
-  const router = useRouter();
   const [isCallingModalOpen, setIsCallingModalOpen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
 
   const handleTryAssistant = () => {
-    // TEMPORARY AUTH BYPASS (dev only): "Ask Campus AI" goes straight to the
-    // chat, skipping the login redirect. REVERT before deploying.
-    router.push('/chat');
+    window.location.href = "https://adtu-ai-agent-production.up.railway.app";
   };
 
   return (
@@ -38,7 +34,7 @@ export function LandingContent() {
 
       {/* Top Navigation Bar */}
       <Navbar
-        onOpenChat={() => setIsChatOpen(true)}
+        onOpenChat={handleTryAssistant}
         onOpenCallModal={() => setIsCallingModalOpen(true)}
       />
 
@@ -46,7 +42,7 @@ export function LandingContent() {
       <main className="relative pt-[60px] sm:pt-[68px] lg:pt-[104px] pb-24 overflow-hidden">
         {/* Hero Section */}
         <HeroSection
-          onOpenChat={() => setIsChatOpen(true)}
+          onOpenChat={handleTryAssistant}
           onOpenCallModal={() => setIsCallingModalOpen(true)}
         />
 

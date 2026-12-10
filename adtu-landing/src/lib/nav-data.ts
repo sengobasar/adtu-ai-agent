@@ -17,7 +17,7 @@ export const UTILITY_LINKS: NavItem[] = [
 ];
 
 export const getStaffPortalItems = (isAdmin?: boolean): NavItem[] => [
-  { label: 'Staff & Faculty Portal', href: '/login', icon: 'badge' },
+  { label: 'Staff & Faculty Portal', href: 'https://adtu-ai-agent-production.up.railway.app', icon: 'badge' },
   ...(isAdmin ? [{ label: 'Admin Dashboard', href: '/admin', icon: 'dashboard' }] : []),
   { label: 'Knowledge Base Verification', href: '#how-it-works', icon: 'verified' },
 ];
@@ -26,7 +26,7 @@ export const STUDENT_PORTAL_ITEMS: NavItem[] = [
   { label: 'Ask Campus AI Assistant', action: 'chat', icon: 'forum' },
   { label: 'Call Campus AI Advisor', action: 'call', icon: 'phone_in_talk' },
   { label: 'Campus Notices & Circulars', href: '#campus-notices', icon: 'campaign' },
-  { label: 'Student Portal Login', href: '/login', icon: 'login' },
+  { label: 'Student Portal Login', href: 'https://adtu-ai-agent-production.up.railway.app', icon: 'login' },
   { label: 'New Student Registration', href: '/register', icon: 'person_add' },
 ];
 
