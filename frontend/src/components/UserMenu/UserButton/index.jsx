@@ -99,7 +99,7 @@ export default function UserButton() {
                 window.localStorage.removeItem(AUTH_TIMESTAMP);
                 window.localStorage.removeItem(LAST_VISITED_WORKSPACE);
                 window.localStorage.removeItem(USER_PROMPT_INPUT_MAP);
-                window.location.href = "https://adtu-kb.vercel.app";
+                window.location.href = "https://adtu-counsellor.vercel.app";
               }}
               type="button"
               className="text-white hover:bg-theme-action-menu-item-hover w-full text-left px-4 py-1.5 rounded-md"
