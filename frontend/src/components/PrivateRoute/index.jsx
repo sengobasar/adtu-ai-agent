@@ -159,7 +159,8 @@ export default function PrivateRoute({ Component }) {
     useIsAuthenticated();
 
   useEffect(() => {
-    if (isAuthd === false) window.location.replace("http://localhost:3006");
+    if (isAuthd === false)
+      window.location.replace("https://adtu-counselor.vercel.app");
   }, [isAuthd]);
 
   if (isAuthd === null) return <FullScreenLoader />;
